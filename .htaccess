@@ -1,0 +1,18 @@
+# Dipakai hanya bila DocumentRoot mengarah ke root project (Laragon bawaan / shared hosting).
+# Yang disarankan: arahkan DocumentRoot langsung ke folder public/.
+<IfModule mod_rewrite.c>
+    Options -MultiViews -Indexes
+    RewriteEngine On
+
+    # Garis miring di akhir dirapikan di sini agar tidak memunculkan /public/ di alamat.
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} !-d
+    RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+    # Semua permintaan hanya dilayani dari public/, jadi .env, kode, dan legacy/ tidak pernah terbuka.
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>
+
+# Tanpa mod_rewrite, tutup semuanya daripada membocorkan .env.
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

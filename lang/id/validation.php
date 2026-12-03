@@ -1,0 +1,61 @@
+<?php
+
+return [
+    'after_or_equal' => ':Attribute harus sama dengan atau setelah :date.',
+    'array' => ':Attribute harus berupa daftar.',
+    'between' => [
+        'numeric' => ':Attribute harus antara :min dan :max.',
+        'string' => ':Attribute harus antara :min dan :max karakter.',
+        'array' => ':Attribute harus berisi :min sampai :max item.',
+        'file' => ':Attribute harus antara :min dan :max KB.',
+    ],
+    'boolean' => ':Attribute harus bernilai ya atau tidak.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'current_password' => 'Password saat ini salah.',
+    'date' => ':Attribute bukan tanggal yang valid.',
+    'distinct' => ':Attribute berisi nilai ganda.',
+    'email' => ':Attribute harus berupa alamat email yang valid.',
+    'enum' => 'Pilihan :attribute tidak valid.',
+    'exists' => 'Pilihan :attribute tidak valid.',
+    'file' => ':Attribute harus berupa berkas.',
+    'gte' => [
+        'numeric' => ':Attribute harus lebih besar atau sama dengan :value.',
+        'string' => ':Attribute minimal :value karakter.',
+        'array' => ':Attribute minimal :value item.',
+        'file' => ':Attribute minimal :value KB.',
+    ],
+    'in' => 'Pilihan :attribute tidak valid.',
+    'integer' => ':Attribute harus berupa bilangan bulat.',
+    'max' => [
+        'numeric' => ':Attribute maksimal :max.',
+        'string' => ':Attribute maksimal :max karakter.',
+        'array' => ':Attribute maksimal :max item.',
+        'file' => ':Attribute maksimal :max KB.',
+    ],
+    'min' => [
+        'numeric' => ':Attribute minimal :min.',
+        'string' => ':Attribute minimal :min karakter.',
+        'array' => ':Attribute minimal :min item.',
+        'file' => ':Attribute minimal :min KB.',
+    ],
+    'password' => [
+        'letters' => ':Attribute harus mengandung huruf.',
+        'numbers' => ':Attribute harus mengandung angka.',
+    ],
+    'regex' => 'Format :attribute tidak valid.',
+    'required' => ':Attribute wajib diisi.',
+    'required_unless' => ':Attribute wajib diisi.',
+    'string' => ':Attribute harus berupa teks.',
+    'unique' => ':Attribute sudah dipakai.',
+    'uploaded' => ':Attribute gagal diunggah.',
+    'url' => ':Attribute harus berupa URL http(s) yang valid.',
+
+    'attributes' => [
+        'files' => 'berkas',
+        'file' => 'berkas',
+        'alt_text' => 'alt text',
+        'start_date' => 'tanggal mulai',
+        'name' => 'nama',
+        'is_current' => 'masih bekerja',
+    ],
+];
