@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Enums\ProjectStatus;
-use App\Models\Media;
 use App\Models\Profile;
 use App\Models\Project;
 use App\Models\ProjectCategory;
@@ -30,7 +29,18 @@ class PortfolioSeeder extends Seeder
         }
 
         $data = require database_path('seeders/data/portfolio.php');
-        $import = fn (string $path, string $alt): Media => $media->store(new File(public_path('assets/'.$path)), $alt);
+        $import = function (string $path, string $alt) use ($media): ?int {
+            $file = public_path('assets/'.$path);
+
+            // Aset yang sudah dihapus dilewati; gambarnya bisa diunggah lewat dashboard.
+            if (! is_file($file)) {
+                $this->command?->warn("Aset {$path} tidak ditemukan, dilewati.");
+
+                return null;
+            }
+
+            return $media->store(new File($file), $alt)->id;
+        };
 
         $profile = Profile::create([
             'full_name' => 'Faris Edrik Prayoga',
@@ -50,9 +60,9 @@ class PortfolioSeeder extends Seeder
             'about_description' => 'I’m Faris Edrik Prayoga, a full-stack developer passionate about building modern, high-performance applications with an intuitive user experience. I enjoy working with the latest technologies like Artificial Intelligence, Machine Learning, and cloud-based development, blending creativity with precision to deliver impactful solutions. With over three years of experience and more than 20 completed projects, I’m committed to helping users and businesses grow in the digital era through functional, aesthetic, and scalable digital products.',
             'tagline' => 'Working with heart, creating with mind.',
             'email' => 'rissoppa21@gmail.com', // tujuan formulir kontak lama (formsubmit.co)
-            'avatar_id' => $import('faris.png', 'Faris Edrik P avatar')->id,
-            'quote_image_id' => $import('faris1.png', 'Faris Edrik P')->id,
-            'cv_id' => $import('CV.pdf', 'CV Faris Edrik Prayoga')->id,
+            'avatar_id' => $import('faris.png', 'Faris Edrik P avatar'),
+            'quote_image_id' => $import('faris1.png', 'Faris Edrik P'),
+            'cv_id' => $import('CV.pdf', 'CV Faris Edrik Prayoga'),
         ]);
 
         foreach ([['20', '+', 'Project Finished'], ['3', '+', 'Years of Experience'], ['3.81', '/4.00', 'GPA']] as $i => [$value, $suffix, $label]) {
@@ -73,7 +83,7 @@ class PortfolioSeeder extends Seeder
             $category = SkillCategory::firstOrCreate(['name' => $categoryName], ['sort_order' => SkillCategory::count() + 1]);
             Skill::create([
                 'skill_category_id' => $category->id,
-                'icon_id' => $import("tools/{$icon}", $name)->id,
+                'icon_id' => $import("tools/{$icon}", $name),
                 'name' => $name,
                 'sort_order' => $i + 1,
             ]);
@@ -83,7 +93,7 @@ class PortfolioSeeder extends Seeder
             $category = ProjectCategory::firstOrCreate(['name' => $row['category']], ['sort_order' => ProjectCategory::count() + 1]);
             Project::create([
                 'project_category_id' => $category->id,
-                'thumbnail_id' => $import("proyek/{$row['image']}", $row['title'])->id,
+                'thumbnail_id' => $import("proyek/{$row['image']}", $row['title']),
                 'status' => ProjectStatus::Published,
                 'sort_order' => $i + 1,
             ] + collect($row)->except(['category', 'image'])->all());
@@ -93,7 +103,7 @@ class PortfolioSeeder extends Seeder
             'site_description' => $profile->short_description,
             'meta_author' => $profile->full_name,
             'notification_email' => $profile->email,
-            'favicon_id' => $import('favicon.ico', 'Favicon')->id,
+            'favicon_id' => $import('favicon.ico', 'Favicon'),
             'og_image_id' => $profile->avatar_id,
         ]);
     }

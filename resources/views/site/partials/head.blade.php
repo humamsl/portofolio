@@ -23,12 +23,12 @@
 @endif
 <meta name="twitter:card" content="{{ $seo['image'] ? 'summary_large_image' : 'summary' }}">
 
-<link rel="icon" href="{{ $favicon?->url() ?? asset('assets/favicon.ico') }}">
+<link rel="icon" href="{{ $favicon?->url() ?? 'data:,' }}">
 
-{{-- Font Poppins --}}
+{{-- Font Poppins (situs) dan Cinzel (nama pada kartu profil) --}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 @if ($profile)
     <script type="application/ld+json">{!! json_encode(array_filter([

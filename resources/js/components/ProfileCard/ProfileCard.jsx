@@ -295,6 +295,7 @@ const ProfileCardComponent = ({
           <div className="pc-shine" />
           <div className="pc-glare" />
           <div className="pc-content pc-avatar-content">
+            {avatarUrl && (
             <img
               className="avatar"
               src={avatarUrl}
@@ -305,10 +306,12 @@ const ProfileCardComponent = ({
                 target.style.display = "none";
               }}
             />
+            )}
             {showUserInfo && (
               <div className="pc-user-info">
                 <div className="pc-user-details">
                   <div className="pc-mini-avatar">
+                    {(miniAvatarUrl || avatarUrl) && (
                     <img
                       src={miniAvatarUrl || avatarUrl}
                       alt={`${name || "User"} mini avatar`}
@@ -316,9 +319,10 @@ const ProfileCardComponent = ({
                       onError={(e) => {
                         const target = e.target;
                         target.style.opacity = "0.5";
-                        target.src = avatarUrl;
+                        if (avatarUrl && target.getAttribute("src") !== avatarUrl) target.src = avatarUrl;
                       }}
                     />
+                    )}
                   </div>
                   <div className="pc-user-text">
                     <div className="pc-handle">@{handle}</div>

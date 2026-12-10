@@ -5,9 +5,9 @@ namespace Tests\Feature;
 use App\Models\Media;
 use App\Models\Service;
 use App\Models\Skill;
+use App\Models\SkillCategory;
 use App\Rules\SafeMediaFile;
 use App\Support\Settings;
-use Database\Seeders\PortfolioSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -109,7 +109,7 @@ class MediaTest extends TestCase
 
     public function test_extension_comes_from_content_not_from_client_name(): void
     {
-        $jpeg = file_get_contents(public_path('assets/proyek/proyek2.jpg'));
+        $jpeg = UploadedFile::fake()->image('asli.jpg', 60, 60)->getContent();
 
         $this->upload($this->realFile($jpeg, 'shell.php.jpg', 'image/jpeg'))->assertCreated();
         $this->upload($this->realFile($jpeg, 'gambar.png', 'image/png'))->assertCreated();
@@ -151,13 +151,14 @@ class MediaTest extends TestCase
 
     public function test_media_in_use_cannot_be_deleted(): void
     {
-        $this->seed(PortfolioSeeder::class);
+        $this->upload(UploadedFile::fake()->image('ikon.png', 64, 64), UploadedFile::fake()->image('favicon.png', 64, 64));
+        [$icon, $favicon] = Media::orderBy('id')->get()->all();
 
-        $icon = Media::find(Skill::first()->icon_id);
+        Skill::create(['name' => 'S', 'skill_category_id' => SkillCategory::create(['name' => 'K'])->id, 'icon_id' => $icon->id]);
         $this->delete("/admin/media/{$icon->id}")->assertSessionHas('error');
         $this->assertNotNull($icon->fresh());
 
-        $favicon = Settings::media('favicon_id');
+        Settings::put(['favicon_id' => $favicon->id]);
         $this->delete("/admin/media/{$favicon->id}")->assertSessionHas('error');
 
         $this->upload(UploadedFile::fake()->image('bebas.jpg', 900, 900));

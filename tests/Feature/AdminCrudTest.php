@@ -17,9 +17,11 @@ use App\Models\Service;
 use App\Models\Skill;
 use App\Models\SkillCategory;
 use App\Models\SocialLink;
+use App\Services\MediaService;
 use App\Support\Settings;
 use Database\Seeders\PortfolioSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -84,6 +86,12 @@ class AdminCrudTest extends TestCase
         $this->assertSame(4, ActivityLog::count());
     }
 
+    /** @return array<int, int> */
+    private function media(string ...$names): array
+    {
+        return array_map(fn (string $name) => app(MediaService::class)->store(UploadedFile::fake()->image($name, 100, 100))->id, $names);
+    }
+
     private function projectData(array $override = []): array
     {
         return $override + [
@@ -96,7 +104,7 @@ class AdminCrudTest extends TestCase
 
     public function test_project_crud_with_gallery(): void
     {
-        [$a, $b] = Media::where('mime_type', 'image/jpeg')->limit(2)->pluck('id');
+        [$a, $b] = $this->media('a.jpg', 'b.jpg');
 
         $this->get('/admin/projects')->assertOk();
         $this->get('/admin/projects/create')->assertOk();
@@ -124,7 +132,7 @@ class AdminCrudTest extends TestCase
 
     public function test_project_validation(): void
     {
-        $pdf = Media::firstWhere('mime_type', 'application/pdf')->id;
+        $pdf = Media::create(['disk' => 'public', 'path' => 'media/uji.pdf', 'original_name' => 'uji.pdf', 'mime_type' => 'application/pdf', 'size' => 1])->id;
 
         $this->post('/admin/projects', $this->projectData(['demo_url' => 'javascript:alert(1)', 'accent_color' => 'red;}', 'status' => 'x', 'slug' => 'Tidak Valid', 'thumbnail_id' => $pdf, 'gallery' => [['media_id' => $pdf]]]))
             ->assertSessionHasErrors(['demo_url', 'accent_color', 'status', 'slug', 'thumbnail_id', 'gallery.0.media_id']);
