@@ -199,7 +199,7 @@ class AdminCrudTest extends TestCase
 
         Skill::first()->update(['level' => 77]);
         $this->get('/')->assertSee('<title>Judul Baru</title>', false)->assertSee('Deskripsi SEO')->assertSee('Footer Baru')->assertSee('© 2026 Uji')
-            ->assertSee('data-island="PreLoader"', false)->assertSee('aria-valuenow="77"', false);
+            ->assertSee('id="preloader"', false)->assertSee('logo-humam-studio.webp', false)->assertSee('aria-valuenow="77"', false);
     }
 
     public function test_messages_management(): void

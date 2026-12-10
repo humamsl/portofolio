@@ -40,7 +40,7 @@ class SiteTest extends TestCase
             ->assertDontSee('id="experience"', false)
             ->assertDontSee('id="education"', false)
             ->assertDontSee('id="certifications"', false)
-            ->assertDontSee('data-island="PreLoader"', false)
+            ->assertDontSee('id="preloader"', false)
             ->assertDontSee('Login with Google');
     }
 

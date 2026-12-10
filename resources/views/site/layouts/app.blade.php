@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @php($showPreloader = $settings['preloader_enabled'] === '1' && request()->routeIs('home'))
     @include('site.partials.head')
+    @if ($showPreloader)
+        <link rel="preload" as="image" href="{{ asset('assets/logo-humam-studio.webp') }}" fetchpriority="high">
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-zinc-900 text-white" id="home">
-    @if ($settings['preloader_enabled'] === '1' && request()->routeIs('home'))
-        <x-site.island name="PreLoader" />
+    @if ($showPreloader)
+        @include('site.partials.preloader')
     @endif
 
     <div class="container mx-auto px-6">

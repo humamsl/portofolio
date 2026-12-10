@@ -10,7 +10,6 @@ import ProjectShowcase from '../components/ProjectShowcase'
 const lazyIslands = {
   Aurora: lazy(() => import('../components/Aurora/Aurora')),
   Lanyard: lazy(() => import('../components/Lanyard/Lanyard')),
-  PreLoader: lazy(() => import('../components/PreLoader')),
   ChatRoom: lazy(() => import('../components/ChatRoom')),
 }
 
