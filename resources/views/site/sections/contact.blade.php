@@ -1,5 +1,9 @@
 @php
-    $showChat = $settings['chat_enabled'] === '1';
+    // Chat hanya tampil bila Firebase sudah dikonfigurasi. Tanpa chat, judul bawaan yang menyebut chat ikut disesuaikan.
+    $showChat = $settings['chat_enabled'] === '1' && $firebase;
+    $defaults = \App\Support\Settings::defaults();
+    $contactTitle = ! $showChat && $settings['contact_title'] === $defaults['contact_title'] ? 'Contact' : $settings['contact_title'];
+    $contactSubtitle = ! $showChat && $settings['contact_subtitle'] === $defaults['contact_subtitle'] ? 'Get in touch with me' : $settings['contact_subtitle'];
     $showForm = $settings['contact_form_enabled'] === '1';
     $contactItems = $settings['contact_info_enabled'] === '1' ? array_filter([
         $profile->email ? ['ri-mail-line', $profile->email, 'mailto:'.$profile->email] : null,
@@ -8,8 +12,8 @@
     ]) : [];
 @endphp
 <div class="kontak mt-32 sm:p-10 p-0" id="contact">
-    <h2 class="text-4xl mb-2 font-bold text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">{{ $settings['contact_title'] }}</h2>
-    <p class="text-base/loose text-center mb-10 opacity-50" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300" data-aos-once="true">{{ $settings['contact_subtitle'] }}</p>
+    <h2 class="text-4xl mb-2 font-bold text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">{{ $contactTitle }}</h2>
+    <p class="text-base/loose text-center mb-10 opacity-50" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300" data-aos-once="true">{{ $contactSubtitle }}</p>
 
     @if ($contactItems)
         <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-10" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
@@ -29,23 +33,12 @@
     <div class="flex flex-col md:flex-row gap-8">
         @if ($showChat)
             <div class="flex-1 bg-zinc-800 p-6 rounded-md" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400" data-aos-once="true">
-                @if ($firebase)
-                    <x-site.island name="ChatRoom" :data="['config' => $firebase, 'title' => $settings['chat_title']]" />
-                @else
-                    {{-- Firebase belum dikonfigurasi: panel tetap tampil tanpa tombol yang tidak berfungsi. --}}
-                    <div class="bg-zinc-900 border border-gray-700 p-6 rounded-xl shadow-lg max-w-xl mx-auto mt-5">
-                        <h3 class="text-2xl font-bold text-center mb-4 text-white">{{ $settings['chat_title'] }}</h3>
-                        <div class="h-72 overflow-y-auto border border-gray-700 p-3 rounded-lg bg-zinc-800 mb-4 space-y-3"></div>
-                        <div class="flex flex-col items-center justify-center gap-4">
-                            <p class="text-sm text-gray-400">Chat is currently offline.</p>
-                        </div>
-                    </div>
-                @endif
+                <x-site.island name="ChatRoom" :data="['config' => $firebase, 'title' => $settings['chat_title']]" />
             </div>
         @endif
 
         @if ($showForm)
-            <div class="flex-1">
+            <div @class(['flex-1', 'w-full max-w-2xl mx-auto' => ! $showChat])>
                 <form action="{{ route('contact.store') }}" method="POST" data-contact-form class="bg-zinc-800 p-10 w-full rounded-md" autocomplete="off"
                     data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500" data-aos-once="true">
                     @csrf

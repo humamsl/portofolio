@@ -1,6 +1,6 @@
 // Menu mengambang di mobile muncul setelah scroll melewati 150px.
-const SHOWN = ['top-0', 'opacity-100']
-const HIDDEN = ['-top-10', 'opacity-0']
+const SHOWN = ['top-0', 'opacity-100', 'visible']
+const HIDDEN = ['-top-10', 'opacity-0', 'invisible']
 
 export function initNavbar() {
   const menu = document.querySelector('[data-navbar-menu]')

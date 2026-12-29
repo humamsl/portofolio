@@ -12,7 +12,7 @@
 | Temuan | Penyelesaian |
 | --- | --- |
 | `React` dipakai sebelum di-import di `App.jsx` sehingga dev server crash | Entry baru `resources/js/app.js` dan `site/islands.jsx` |
-| Konfigurasi Firebase kosong melempar `auth/invalid-api-key` dan menjatuhkan seluruh halaman | Chat hanya dipasang bila konfigurasinya lengkap. Bila belum, panel menampilkan "Chat is currently offline." |
+| Konfigurasi Firebase kosong melempar `auth/invalid-api-key` dan menjatuhkan seluruh halaman | Chat hanya dipasang bila konfigurasinya lengkap. Bila belum, panel chat disembunyikan |
 | Tombol "Contact Me" pada ProfileCard hanya `console.log` | Mengarah ke section Contact |
 | Form mengirim data ke layanan pihak ketiga | Disimpan di database, tampil di dashboard, email notifikasi opsional |
 | Path `/portofolio/` ditulis langsung | URL dari Laravel |
@@ -36,7 +36,7 @@
 Posisi dan ukuran elemen dibandingkan langsung dengan website lama pada lebar 375, 768, dan 1440 piksel dan sama, kecuali:
 
 1. Filter kategori project (permintaan fitur) menambah satu baris di atas daftar project. Bisa dimatikan di **Pengaturan > Tampilan**.
-2. Panel chat lebih pendek selama Firebase belum diisi, karena tombol login yang tidak berfungsi tidak ditampilkan.
+2. Panel chat disembunyikan selama Firebase belum diisi, dan formulir kontak tampil di tengah.
 3. Pada lebar 768 piksel area Contact sedikit melebihi lebar layar. Ini perilaku bawaan desain lama dan sengaja tidak diubah.
 
 Section Services, Experience, Education, dan Certifications belum punya data di website lama. Section tersebut muncul otomatis setelah diisi lewat dashboard.

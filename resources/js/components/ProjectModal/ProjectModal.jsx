@@ -47,7 +47,7 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
     // Overlay
     <div
       onClick={handleClose}
-      className="fixed inset-0 bg-black bg-opacity-70 flex justify-center items-center z-50 p-4 transition-opacity duration-300"
+      className="fixed inset-0 bg-black/70 backdrop-blur-sm flex justify-center items-center z-50 p-4 transition-opacity duration-300"
     >
       {/* Modal Content */}
       <div

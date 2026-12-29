@@ -31,7 +31,7 @@ class SiteTest extends TestCase
     {
         $response = $this->get('/')->assertOk();
 
-        foreach (["Hi I'm Faris Edrik Prayoga", 'Avoid or just undertake it', 'About Me', 'Tools & Technologies', 'Visual Studio Code', 'MySql', 'AIS Detection App', 'Coffee Shop Website', 'Contact & Chat', '3.81'] as $text) {
+        foreach (["Hi I'm Faris Edrik Prayoga", 'Avoid or just undertake it', 'About Me', 'Tools & Technologies', 'Visual Studio Code', 'MySql', 'AIS Detection App', 'Coffee Shop Website', 'Get in touch with me', '3.81'] as $text) {
             $response->assertSee($text);
         }
 
@@ -118,10 +118,10 @@ class SiteTest extends TestCase
 
     public function test_chat_is_mounted_only_when_firebase_is_configured(): void
     {
-        $this->get('/')->assertSee('Chat is currently offline.')->assertDontSee('data-island="ChatRoom"', false);
+        $this->get('/')->assertDontSee('data-island="ChatRoom"', false)->assertDontSee('Contact & Chat')->assertDontSee('chat in real-time');
 
         Settings::put(['firebase_api_key' => 'k', 'firebase_auth_domain' => 'd', 'firebase_project_id' => 'p', 'firebase_app_id' => 'a']);
-        $this->get('/')->assertSee('data-island="ChatRoom"', false)->assertDontSee('Chat is currently offline.');
+        $this->get('/')->assertSee('data-island="ChatRoom"', false)->assertSee('Contact & Chat')->assertSee('chat in real-time');
     }
 
     public function test_contact_message_is_stored_and_emailed(): void

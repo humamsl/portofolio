@@ -10,6 +10,13 @@
   }
 }
 
+/* Beri jarak agar judul section tidak tertutup menu mengambang di mobile. */
+@media (width < 48rem) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
 /* Pembungkus komponen React; tidak memengaruhi layout aslinya. */
 [data-island] {
   display: contents;

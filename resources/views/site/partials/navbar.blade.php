@@ -15,7 +15,7 @@
           md:bg-transparent md:backdrop-blur-none
           p-4 rounded-br-2xl rounded-bl-2xl
           transition-all md:transition-none
-          -top-10 opacity-0">
+          md:visible -top-10 opacity-0 invisible">
         @foreach (['home' => 'Home', 'about' => 'About', 'project' => 'Project', 'contact' => 'Contact'] as $id => $label)
             <li><a href="{{ $base }}#{{ $id }}" class="sm:text-lg text-base font-medium">{{ $label }}</a></li>
         @endforeach

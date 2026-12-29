@@ -5,7 +5,11 @@
 --}}
 @php($preloaderLogo = asset('assets/logo-humam-studio.webp'))
 <style>
+    /* Ruang scrollbar dipesan sejak awal supaya lebar halaman tidak berubah saat kunci dilepas. */
+    html { scrollbar-gutter: stable; }
     html.pl-lock { overflow: hidden; }
+    /* Hero baru dianimasikan saat preloader mulai menghilang. */
+    html.pl-lock .hero .animate__animated { animation-play-state: paused; }
     #preloader {
         position: fixed; inset: 0; z-index: 10000;
         display: grid; place-items: center;

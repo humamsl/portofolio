@@ -50,7 +50,7 @@ class Settings
             ]],
             'sections' => ['title' => 'Judul Section', 'fields' => [
                 'skills_title' => ['Skills — judul', 'text', 'Tools & Technologies', $line],
-                'skills_subtitle' => ['Skills — subjudul', 'text', 'My Profesional Skills', $line],
+                'skills_subtitle' => ['Skills — subjudul', 'text', 'My Professional Skills', $line],
                 'services_title' => ['Services — judul', 'text', 'Services', $line],
                 'services_subtitle' => ['Services — subjudul', 'text', null, $line],
                 'projects_title' => ['Project — judul', 'text', 'Project', $line],

@@ -1,5 +1,5 @@
 <div class="hero grid md:grid-cols-2 items-center pt-10 xl:gap-0 gap-6 grid-cols-1">
-    <div class="min-w-0 animate__animated animate__fadeInUp animate__delay-3s">
+    <div class="min-w-0 animate__animated animate__fadeInUp">
         @if ($profile->quote)
             <div class="flex items-center gap-3 mb-6 bg bg-zinc-800 w-fit p-4 rounded-2xl">
                 @if ($profile->quoteImage)
@@ -11,7 +11,7 @@
         <h1 class="text-[clamp(2.25rem,11.5vw,3rem)] leading-none font-bold mb-6 wrap-break-word">
             <x-site.shiny-text :text="$profile->headline" class="custom-class" />
         </h1>
-        <x-site.island name="BlurText" :data="['text' => $profile->short_description, 'delay' => 150, 'animateBy' => 'words', 'direction' => 'top', 'className' => ' mb-6']"><p class="mb-6">{{ $profile->short_description }}</p></x-site.island>
+        <x-site.island name="BlurText" :data="['text' => $profile->short_description, 'delay' => 50, 'animateBy' => 'words', 'direction' => 'top', 'className' => ' mb-6']"><p class="mb-6">{{ $profile->short_description }}</p></x-site.island>
         <div class="flex items-center sm:gap-4 gap-2">
             @if ($profile->cv && $profile->cv_button_text)
                 <a href="{{ $profile->cv->url() }}" download="{{ $profile->cv_download_name ?: $profile->cv->original_name }}"
@@ -27,7 +27,7 @@
             @endif
         </div>
     </div>
-    <div class="min-w-0 md:ml-auto animate__animated animate__fadeInUp animate__delay-4s">
+    <div class="min-w-0 md:ml-auto animate__animated animate__fadeInUp" style="animation-delay: .2s">
         <x-site.island name="ProfileCard" :data="[
             'name' => $profile->display_name,
             'title' => $profile->profession,
